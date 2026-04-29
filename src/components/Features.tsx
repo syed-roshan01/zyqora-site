@@ -1,4 +1,5 @@
 import { MessageSquare, Smartphone, BarChart2, FileText, Bot, UserX, Users, TrendingUp, ArrowRight } from 'lucide-react';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 const features = [
   {
@@ -100,6 +101,8 @@ const features = [
 ];
 
 export default function Features() {
+  const ref = useScrollReveal([]);
+
   return (
     <section id="features" className="relative py-20 sm:py-28 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-black via-cyan-950/5 to-black"></div>
@@ -120,46 +123,61 @@ export default function Features() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <div
                 key={index}
-                className="group relative animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.08}s` }}
+                data-sr
+                data-sr-delay={index * 80}
+                className="group relative rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl p-5 sm:p-6 flex flex-col"
+                style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
               >
-                <div className={`relative h-full rounded-2xl bg-white/[0.03] border border-white/[0.07] p-5 sm:p-6 transition-all duration-300 ${feature.borderHover} hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-xl`}>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className={`p-2.5 rounded-xl ${feature.iconBg} ring-1 ${feature.iconRing} group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className={`w-5 h-5 ${feature.iconColor}`} />
-                    </div>
+                {/* Top gradient accent line */}
+                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
-                    <div className="text-right">
-                      <span className={`text-lg font-bold bg-gradient-to-r ${feature.gradient} bg-clip-text text-transparent`}>
-                        {feature.stat}
-                      </span>
-                      <span className="block text-[10px] uppercase tracking-wider text-gray-600 font-medium">
-                        {feature.statLabel}
-                      </span>
+                {/* Spotlight glow (follows hover) */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-[0.05] transition-opacity duration-300 rounded-2xl`} />
+
+                {/* Icon + stat row */}
+                <div className="flex items-start justify-between mb-5">
+                  {/* Prominent icon badge */}
+                  <div className={`relative w-12 h-12 rounded-xl bg-gradient-to-br ${feature.gradient} p-px flex-shrink-0`}>
+                    <div className="w-full h-full rounded-xl bg-black/70 flex items-center justify-center group-hover:bg-black/50 transition-colors">
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
+                    {/* icon glow */}
+                    <div className={`absolute inset-0 rounded-xl bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-30 blur-md transition-opacity duration-300`} />
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-semibold text-white mb-2 group-hover:text-cyan-50 transition-colors">
-                    {feature.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                    {feature.description}
-                  </p>
-
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-gray-600 group-hover:text-cyan-400 transition-colors duration-300">
-                    <span>Learn more</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
+                  {/* Stat chip */}
+                  <div className={`text-right bg-gradient-to-br ${feature.gradient} bg-clip-text`}>
+                    <span className={`text-xl font-black bg-gradient-to-r ${feature.gradient} bg-clip-text text-transparent leading-none`}>
+                      {feature.stat}
+                    </span>
+                    <span className="block text-[10px] uppercase tracking-wider text-gray-600 font-semibold mt-0.5">
+                      {feature.statLabel}
+                    </span>
                   </div>
-
-                  <div className={`absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r ${feature.gradient} opacity-0 group-hover:opacity-40 transition-opacity duration-300`}></div>
                 </div>
+
+                {/* Text */}
+                <h3 className="text-base sm:text-lg font-semibold text-white mb-2 group-hover:text-cyan-50 transition-colors">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-gray-500 leading-relaxed flex-1">
+                  {feature.description}
+                </p>
+
+                {/* Bottom "Learn more" */}
+                <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold text-gray-600 group-hover:text-cyan-400 transition-colors duration-300`}>
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
+                </div>
+
+                {/* Bottom shimmer line */}
+                <div className={`absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r ${feature.gradient} opacity-0 group-hover:opacity-40 transition-opacity duration-300`} />
               </div>
             );
           })}

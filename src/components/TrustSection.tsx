@@ -37,6 +37,10 @@ export default function TrustSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12 sm:mb-16">
+          <p className="text-xs font-semibold tracking-widest uppercase text-cyan-400 mb-3">By the numbers</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+            Trusted by Thousands of Businesses
+          </h2>
           <p className="text-base sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto px-4">
             Built for marketers, agencies, and businesses who rely on WhatsApp.
           </p>

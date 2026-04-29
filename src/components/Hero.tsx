@@ -1,4 +1,6 @@
 import { ArrowRight, BarChart3, CheckCircle2, MessageCircle, Zap, TrendingUp, Users, ShoppingBag, Store, Target, Shield, Send, Layers, Monitor, DollarSign } from 'lucide-react';
+import ParticleCanvas from './ParticleCanvas';
+import TypewriterText from './TypewriterText';
 
 const highlights = [
   {
@@ -86,25 +88,34 @@ const accentColors: Record<string, { icon: string; bg: string; ring: string; che
 export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-black to-black"></div>
+      {/* Interactive particle network */}
+      <ParticleCanvas />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-black/60 to-black"></div>
 
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-blue-500/15 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1s' }}></div>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-[15%] w-72 h-72 sm:w-[420px] sm:h-[420px] bg-cyan-500/15 blur-3xl animate-blob opacity-70"></div>
+        <div className="absolute bottom-1/4 right-[12%] w-64 h-64 sm:w-96 sm:h-96 bg-violet-500/12 blur-3xl animate-blob-delay opacity-60"></div>
+        <div className="absolute top-2/3 left-1/2 w-48 h-48 sm:w-72 sm:h-72 bg-blue-500/10 blur-3xl animate-blob-delay-2 opacity-50"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="text-center mb-12 sm:mb-16">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 px-2 animate-scale-in">
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-teal-400 bg-clip-text text-transparent animate-gradient-shift">
-              Automate WhatsApp
-            </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 sm:mb-4 px-2 animate-scale-in">
+            <span className="text-white">Reach Thousands on WhatsApp —</span>
             <br />
-            <span className="text-white">Messaging with Zyqora</span>
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-teal-400 bg-clip-text text-transparent animate-gradient-shift">
+              No API. No Per-Message Fees.
+            </span>
           </h1>
 
+          {/* Typewriter audience line */}
+          <p className="text-lg sm:text-2xl md:text-3xl text-gray-300 font-medium mb-5 sm:mb-7 animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
+            The #1 WhatsApp tool for{' '}
+            <TypewriterText />
+          </p>
+
           <p className="text-base sm:text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 sm:mb-12 px-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            Run campaigns, automate conversations, and manage customer communication with powerful messaging automation.
+            Zyqora runs directly on WhatsApp Web — bulk message unsaved numbers, automate replies, run chatbots, and manage multiple devices from one dashboard. Starting at just ₹1,199/year.
           </p>
 
           <div className="max-w-5xl mx-auto mb-10 sm:mb-12 px-4 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>

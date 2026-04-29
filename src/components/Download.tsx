@@ -106,11 +106,12 @@ export default function Download() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 sm:mb-12">
+            <p className="text-xs font-semibold tracking-widest uppercase text-cyan-400 mb-3">Free to try</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 px-4">
-              Download Zyqora
+              Start Sending in Minutes
             </h2>
             <p className="text-base sm:text-xl text-gray-400 max-w-2xl mx-auto px-4">
-              Download Zyqora software and start automating your WhatsApp campaigns instantly.
+              Download Zyqora free, install it on Windows, and send your first campaign today. License activates instantly after purchase.
             </p>
           </div>
 
