@@ -170,7 +170,7 @@ const partners = [
     tagColor: 'text-amber-400',
     barColor: 'text-amber-400',
     barPercent: 80,
-    since: 'Partner since 2023',
+    since: 'Partner since 2026',
   },
   {
     name: 'Msgora',
@@ -182,7 +182,7 @@ const partners = [
     tagColor: 'text-cyan-400',
     barColor: 'text-cyan-400',
     barPercent: 62.5,
-    since: 'Partner since 2024',
+    since: 'Partner since 2026',
   },
 ];
 
