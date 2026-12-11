@@ -14,6 +14,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import BecomePartner from './components/BecomePartner';
 import CursorGlow from './components/CursorGlow';
 import MessageBlast from './components/MessageBlast';
+import OfficialApi from './components/OfficialApi';
 
 function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'partner'>('home');
@@ -36,6 +37,7 @@ function App() {
           <MessageBlast />
           <Features />
           <HowItWorks />
+          <OfficialApi />
           <DemoVideo />
           <Reviews />
           <Pricing />

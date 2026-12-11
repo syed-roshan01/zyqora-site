@@ -1,4 +1,5 @@
-import { MessageSquare, Smartphone, BarChart2, FileText, Bot, UserX, Users, TrendingUp, ArrowRight } from 'lucide-react';
+import { MessageSquare, Smartphone, BarChart2, FileText, Bot, UserX, Users, TrendingUp } from 'lucide-react';
+import type { MouseEvent } from 'react';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 const features = [
@@ -100,6 +101,12 @@ const features = [
   },
 ];
 
+const spot = (e: MouseEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
 export default function Features() {
   const ref = useScrollReveal([]);
 
@@ -131,9 +138,11 @@ export default function Features() {
                 key={index}
                 data-sr
                 data-sr-delay={index * 80}
+                onMouseMove={spot}
                 className="group relative rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl p-5 sm:p-6 flex flex-col"
                 style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)' }}
               >
+                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: 'radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(59,130,246,0.16), transparent 65%)' }} />
                 {/* Top gradient accent line */}
                 <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
@@ -156,7 +165,7 @@ export default function Features() {
                     <span className={`text-xl font-black bg-gradient-to-r ${feature.gradient} bg-clip-text text-transparent leading-none`}>
                       {feature.stat}
                     </span>
-                    <span className="block text-[10px] uppercase tracking-wider text-gray-600 font-semibold mt-0.5">
+                    <span className="block text-[10px] uppercase tracking-wider text-gray-400 font-semibold mt-0.5">
                       {feature.statLabel}
                     </span>
                   </div>
@@ -166,15 +175,9 @@ export default function Features() {
                 <h3 className="text-base sm:text-lg font-semibold text-white mb-2 group-hover:text-cyan-50 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-gray-500 leading-relaxed flex-1">
+                <p className="text-sm text-gray-400 leading-relaxed flex-1">
                   {feature.description}
                 </p>
-
-                {/* Bottom "Learn more" */}
-                <div className={`mt-4 flex items-center gap-1.5 text-xs font-semibold text-gray-600 group-hover:text-cyan-400 transition-colors duration-300`}>
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
-                </div>
 
                 {/* Bottom shimmer line */}
                 <div className={`absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r ${feature.gradient} opacity-0 group-hover:opacity-40 transition-opacity duration-300`} />

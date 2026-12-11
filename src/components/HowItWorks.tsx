@@ -60,8 +60,9 @@ export default function HowItWorks() {
         {/* Steps */}
         <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 relative">
           {/* Desktop connector track */}
-          <div className="hidden lg:block absolute top-[52px] left-[calc(12.5%+24px)] right-[calc(12.5%+24px)] h-px">
-            <div className="w-full h-full border-t-2 border-dashed border-white/10" />
+          <div className="hidden lg:block absolute top-[52px] left-[12.5%] right-[12.5%] h-[2px] overflow-hidden rounded-full">
+            <div className="h-full w-full bg-gradient-to-r from-cyan-400/50 via-violet-400/50 to-teal-400/50" />
+            <div className="zq-travel-line absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
           </div>
 
           {steps.map((step, i) => {
@@ -73,7 +74,7 @@ export default function HowItWorks() {
                 data-sr-delay={i * 100}
                 className="group relative"
               >
-                <div className="relative h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-cyan-400/50 hover:bg-white/[0.06] transition-all duration-300 hover:-translate-y-2 overflow-hidden">
+                <div className="relative z-10 h-full rounded-2xl border border-white/10 bg-[#0a0b10] p-6 hover:border-cyan-400/50 hover:bg-white/[0.06] transition-all duration-300 hover:-translate-y-2 overflow-hidden">
                   {/* Spotlight glow */}
                   <div className={`absolute inset-0 bg-gradient-to-br ${step.gradient} opacity-0 group-hover:opacity-[0.06] transition-opacity duration-300`} />
                   {/* Top accent */}
@@ -91,13 +92,13 @@ export default function HowItWorks() {
                     </div>
 
                     {/* Step number — now actually visible */}
-                    <span className={`text-5xl font-black bg-gradient-to-br ${step.gradient} bg-clip-text text-transparent opacity-20 group-hover:opacity-50 transition-opacity duration-300 select-none leading-none`}>
+                    <span className={`text-5xl font-black bg-gradient-to-br ${step.gradient} bg-clip-text text-transparent opacity-40 group-hover:opacity-80 transition-opacity duration-300 select-none leading-none`}>
                       {step.number}
                     </span>
                   </div>
 
                   <h3 className="text-white font-bold text-base mb-2 relative z-10 group-hover:text-cyan-50 transition-colors">{step.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed relative z-10">{step.desc}</p>
+                  <p className="text-gray-400 text-sm leading-relaxed relative z-10">{step.desc}</p>
                 </div>
               </div>
             );

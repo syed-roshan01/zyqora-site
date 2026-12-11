@@ -1,9 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Megaphone, Smartphone, Send } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 function Counter({ end, duration = 2000, suffix = '' }: { end: number; duration?: number; suffix?: string }) {
   const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [seen, setSeen] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!seen) return;
     let startTime: number;
     let animationFrame: number;
 
@@ -12,7 +25,7 @@ function Counter({ end, duration = 2000, suffix = '' }: { end: number; duration?
       const progress = (currentTime - startTime) / duration;
 
       if (progress < 1) {
-        setCount(Math.floor(end * progress));
+        setCount(Math.floor(end * (1 - Math.pow(1 - progress, 3))));
         animationFrame = requestAnimationFrame(animate);
       } else {
         setCount(end);
@@ -21,14 +34,20 @@ function Counter({ end, duration = 2000, suffix = '' }: { end: number; duration?
 
     animationFrame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration]);
+  }, [end, duration, seen]);
 
   return (
-    <span className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
+    <span ref={ref} className="text-3xl sm:text-4xl md:text-5xl font-black tabular-nums bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
       {count.toLocaleString()}{suffix}
     </span>
   );
 }
+
+const STATS: { end: number; label: string; icon: LucideIcon; tint: string }[] = [
+  { end: 500000, label: 'Campaigns Sent', icon: Megaphone, tint: 'from-cyan-400 to-blue-500' },
+  { end: 10000, label: 'Connected Devices', icon: Smartphone, tint: 'from-blue-500 to-violet-500' },
+  { end: 50000000, label: 'Messages Delivered', icon: Send, tint: 'from-violet-500 to-fuchsia-500' },
+];
 
 export default function TrustSection() {
   return (
@@ -46,30 +65,20 @@ export default function TrustSection() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div className="relative bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-white/10 p-6 sm:p-8 text-center hover:border-cyan-400/50 transition-colors">
-              <Counter end={500000} suffix="+" />
-              <p className="mt-2 sm:mt-3 text-gray-400 text-sm sm:text-base md:text-lg">Campaigns Sent</p>
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+          {STATS.map(({ end, label, icon: Icon, tint }) => (
+            <div key={label} className="group relative">
+              <div className={`absolute -inset-px rounded-2xl bg-gradient-to-br ${tint} opacity-30 blur-sm transition-opacity duration-500 group-hover:opacity-70`} />
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#07080c] p-6 text-center sm:p-8">
+                <div className={`pointer-events-none absolute -top-16 left-1/2 h-32 w-48 -translate-x-1/2 rounded-full bg-gradient-to-b ${tint} opacity-20 blur-2xl`} />
+                <div className={`relative mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${tint} shadow-lg`}>
+                  <Icon className="h-5 w-5 text-white" />
+                </div>
+                <div className="relative"><Counter end={end} suffix="+" /></div>
+                <p className="relative mt-2 text-sm text-gray-400 sm:text-base">{label}</p>
+              </div>
             </div>
-          </div>
-
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div className="relative bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-white/10 p-6 sm:p-8 text-center hover:border-violet-400/50 transition-colors">
-              <Counter end={10000} suffix="+" />
-              <p className="mt-2 sm:mt-3 text-gray-400 text-sm sm:text-base md:text-lg">Connected Devices</p>
-            </div>
-          </div>
-
-          <div className="relative group sm:col-span-2 md:col-span-1">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div className="relative bg-white/5 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-white/10 p-6 sm:p-8 text-center hover:border-blue-400/50 transition-colors">
-              <Counter end={50000000} suffix="+" />
-              <p className="mt-2 sm:mt-3 text-gray-400 text-sm sm:text-base md:text-lg">Messages Delivered</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

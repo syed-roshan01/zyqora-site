@@ -70,8 +70,8 @@ export default function MessageBlast() {
 
         <div className="flex justify-center">
           <svg
-            viewBox="0 0 500 420"
-            className="w-full max-w-lg"
+            viewBox="60 8 380 400"
+            className="w-full max-w-2xl"
             aria-hidden="true"
           >
             {DEVICES.map(d => {
@@ -187,9 +187,10 @@ export default function MessageBlast() {
                   <text
                     x={lx} y={labelY}
                     textAnchor="middle"
-                    fontSize="9.5"
+                    fontSize="12"
+                    fontWeight="600"
                     fill={d.color}
-                    fillOpacity="0.75"
+                    fillOpacity="0.95"
                     fontFamily="system-ui, -apple-system, sans-serif"
                   >
                     {d.label}
@@ -212,44 +213,22 @@ export default function MessageBlast() {
               </circle>
               {/* Hub base */}
               <circle cx={CX} cy={CY} r="36" fill="rgba(0,0,0,0.9)" stroke="rgba(34,211,238,0.55)" strokeWidth="2" />
-              <circle cx={CX} cy={CY} r="32" fill="rgba(34,211,238,0.05)" />
-              {/* Z */}
-              <text
-                x={CX} y={CY + 2}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fontSize="24"
-                fontWeight="900"
-                fill="#22d3ee"
-                fontFamily="system-ui, -apple-system, sans-serif"
-              >
-                Z
-              </text>
-              {/* ZYQORA */}
-              <text
-                x={CX} y={CY + 21}
-                textAnchor="middle"
-                fontSize="6.5"
-                fill="rgba(34,211,238,0.55)"
-                fontFamily="system-ui, -apple-system, sans-serif"
-                letterSpacing="1.5"
-              >
-                ZYQORA
-              </text>
+              <circle cx={CX} cy={CY} r="32" fill="rgba(34,211,238,0.08)" />
+              <image href="/android-chrome-192x192.png" x={CX - 24} y={CY - 24} width="48" height="48" />
             </g>
           </svg>
         </div>
 
         {/* Stats strip */}
-        <div className="flex flex-wrap justify-center gap-8 sm:gap-14 mt-4 sm:mt-6">
+        <div className="mx-auto mt-6 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
           {[
             { val: '1,000+', label: 'messages / minute' },
-            { val: '6+',     label: 'devices at once' },
-            { val: '₹0',     label: 'per-message cost' },
-          ].map(s => (
-            <div key={s.label} className="text-center">
-              <p className="text-2xl sm:text-3xl font-black text-cyan-400">{s.val}</p>
-              <p className="text-xs text-gray-500 mt-1">{s.label}</p>
+            { val: '6+', label: 'devices at once' },
+            { val: '₹0', label: 'per-message cost' },
+          ].map((st) => (
+            <div key={st.label} className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-4 text-center backdrop-blur transition-colors hover:border-cyan-400/40">
+              <p className="bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-lg font-black text-transparent min-[420px]:text-2xl sm:text-3xl">{st.val}</p>
+              <p className="mt-1 text-[11px] text-gray-400 sm:text-xs">{st.label}</p>
             </div>
           ))}
         </div>

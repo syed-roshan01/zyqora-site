@@ -36,9 +36,10 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden xl:flex items-center gap-6 lg:gap-8">
             <a href="#home" onClick={handleHomeClick} className={`transition-colors ${currentPage === 'home' ? 'text-white' : 'text-gray-300 hover:text-white'}`}>Home</a>
             <a href="#features" onClick={handleHomeClick} className="text-gray-300 hover:text-white transition-colors">Features</a>
+            <a href="#official-api" onClick={handleHomeClick} className="text-gray-300 hover:text-white transition-colors">Official API</a>
             <a href="#pricing" onClick={handleHomeClick} className="text-gray-300 hover:text-white transition-colors">Pricing</a>
             <a href="#download" onClick={handleHomeClick} className="text-gray-300 hover:text-white transition-colors">Download</a>
             <a href="#contact" onClick={handleHomeClick} className="text-gray-300 hover:text-white transition-colors">Contact</a>
@@ -71,7 +72,7 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-white"
+            className="xl:hidden p-2 text-white"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -80,8 +81,8 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isMenuOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
+          className={`xl:hidden overflow-hidden transition-all duration-300 ${
+            isMenuOpen ? 'max-h-[32rem] opacity-100 mt-4' : 'max-h-0 opacity-0'
           }`}
         >
           <div className="flex flex-col gap-4 py-4 border-t border-white/10">
@@ -98,6 +99,13 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
               className="text-gray-300 hover:text-white transition-colors px-2 py-2"
             >
               Features
+            </a>
+            <a
+              href="#official-api"
+              onClick={handleLinkClick}
+              className="text-gray-300 hover:text-white transition-colors px-2 py-2"
+            >
+              Official API
             </a>
             <a
               href="#pricing"

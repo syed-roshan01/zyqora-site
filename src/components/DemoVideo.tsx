@@ -29,7 +29,14 @@ export default function DemoVideo() {
         <div className="relative max-w-4xl mx-auto">
           <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 rounded-2xl sm:rounded-3xl blur-2xl"></div>
 
-          <div className="relative rounded-2xl sm:rounded-3xl border border-white/20 overflow-hidden">
+          <div className="relative rounded-2xl sm:rounded-3xl border border-white/20 overflow-hidden bg-[#07080c] shadow-[0_30px_80px_-20px_rgba(59,130,246,0.5)]">
+            <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+              <span className="mx-auto rounded-md bg-black/40 px-4 py-0.5 text-xs text-gray-400">zyqora.in · product demo</span>
+              <span className="w-10" />
+            </div>
             <video
               className="w-full aspect-video"
               controls
