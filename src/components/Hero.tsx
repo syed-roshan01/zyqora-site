@@ -244,7 +244,7 @@ export default function Hero() {
 
           <div className="relative transition-transform duration-200 ease-out" style={{ transform: 'rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg))', transformStyle: 'preserve-3d' }}>
             <div className="relative rounded-[2.6rem] border border-white/20 bg-gradient-to-b from-zinc-700 via-zinc-900 to-black p-2.5 shadow-[0_40px_100px_-20px_rgba(59,130,246,0.6),0_0_0_1px_rgba(255,255,255,0.05)]">
-              <InteractivePhone mode={mode} onInteract={() => { touched.current = true; }} onCycleEnd={nextOffer} />
+              <InteractivePhone key={mode} mode={mode} onInteract={() => { touched.current = true; }} onCycleEnd={nextOffer} />
               <div className="pointer-events-none absolute inset-2.5 rounded-[2.1rem] bg-gradient-to-br from-white/[0.08] via-transparent to-transparent" />
             </div>
           </div>

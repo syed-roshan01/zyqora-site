@@ -259,6 +259,7 @@ export default function InteractivePhone({ mode, onInteract, onCycleEnd }: { mod
             );
           }
           const node = flow[m.node as string];
+          if (!node) return null; // message from the other offer's flow (mode just switched)
           const buttons: WaButton[] = node.buttons.map((b) => ({
             kind: b.kind,
             label: b.label,
