@@ -43,7 +43,7 @@ function LicensePopup({ onClose }: { onClose: () => void }) {
             {[
               { step: '1', color: 'from-cyan-500 to-blue-500', text: 'Install Zyqora on your Windows PC.' },
               { step: '2', color: 'from-violet-500 to-purple-500', text: 'Open the app — it will show you a unique Device ID.' },
-              { step: '3', color: 'from-cyan-500 to-violet-500', text: 'Complete your purchase and share the Device ID with our support team.' },
+              { step: '3', color: 'from-cyan-500 to-violet-500', text: 'Tap Buy a license online and pay securely (or tap Explore the app first to look around) — or share the Device ID with our support team.' },
               { step: '4', color: 'from-green-500 to-emerald-500', text: 'We\'ll generate your License Key based on your plan and device limit.' },
               { step: '5', color: 'from-yellow-500 to-orange-500', text: 'Activate the key — your license stays valid for the selected duration.' },
             ].map(({ step, color, text }) => (
@@ -89,8 +89,8 @@ export default function Download() {
 
   const handleWindowsDownload = () => {
     const link = document.createElement('a');
-    link.href = 'https://github.com/syed-roshan01/zyqora-site/releases/download/v1.0.1/Zyqora.Setup.1.0.1.exe';
-    link.download = 'Zyqora Setup 1.0.1.exe';
+    link.href = 'https://github.com/syed-roshan01/zyqora-site/releases/download/V1.0.3/Zyqora.Setup.1.0.3.exe';
+    link.download = 'Zyqora Setup 1.0.3.exe';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
